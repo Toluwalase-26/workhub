@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for Job</title>
+  <link rel="stylesheet" href="jpage.css">
+</head>
+<body>
+  
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">Work<span>Hub</span></h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="find-jobs.html" class="active">Find Jobs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="apply-form">
+      <h2>Apply for Frontend Developer</h2>
+
+      <form action="#" method="post" enctype="multipart/form-data">
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+        <label>Phone Number</label>
+        <input type="tel" name="phone" required>
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Upload CV</label>
+        <input type="file" name="cv" accept=".pdf,.doc,.docx" required>
+
+        <button type="submit" class="apply-btn">Submit Application</button>
+        <a href="jdetails.html" class="back-btn">Go Back</a>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

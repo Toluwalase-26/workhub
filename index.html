@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        if (!localStorage.getItem("isLoggedIn")) {
+            window.location.href = "login.html";
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkHub</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <main class="main">
+        <div class="navbar">
+            <div class="icon">
+                <h2 class="logo">WorkHub</h2>
+            </div>
+            <div class="search">
+                <input class="srch" type="search" name="" placeholder="Search your job, company, skills...">
+                <a href="#"><button class="btn">Search</button></a>
+            </div>
+            <div class="menu">
+                <ul class="nav-links">
+                    <li><a href="jpage.html">Find Jobs</a></li>
+                    <li><a href="company.html">Companies</a></li>
+                    <li><a href="#">Career Advice </a></li>
+                    <!-- <li><a href="login.html">Login</a></li> -->
+                    <li><a href="authlogin.html">Login</a></li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="content">
+            <h1>Get Your Dream <br><span>Job</span> With Us</h1>
+            <p class="par">We help you to find your dream job. <br>We provide you the best job opportunities in your field. We also provide you the best job search engine.</p>
+
+        </div>
+    </main>
+
+    <footer>
+        <p class="end">Copyright &copy; 2025 WorkHub</p>
+    </footer>
+
+
+    <script src="script.js">
+    </script>
+
+</body>
+
+</html>
