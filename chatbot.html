@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Advice</title>
+    <link rel="stylesheet" href="company.css">
+    <link rel="shortcut icon" href="image/logo.jpg" type="image/x-icon">
+</head><body class="ai">
+    <div class="chat-container">
+    
+        <div class="chat-header">
+            <button class="back-btn-chat" onclick="window.history.back()">
+                &larr; Back
+            </button>
+            <span>WorkHub Assistant</span>
+            <button id="clear-btn" class="clear-btn-chat">
+                &#x21BB; Refresh
+            </button>
+        </div>
+        
+        <div class="chat-body" id="chat-body">
+            </div>
+        
+        <div class="chat-input">
+          <input type="text" id="user-input" placeholder="Type your message..." />
+          <button id="send-btn">Send</button>
+        </div>
+    </div>
+    
+    <script src="chatbot.js"></script>
+</body>
+</html>

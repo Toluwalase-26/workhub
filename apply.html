@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for Job</title>
+  <link rel="stylesheet" href="jpage.css">
+  <link rel="shortcut icon" href="image/logo.jpg" type="image/x-icon">
+</head>
+<body>
+  
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">Work<span>Hub</span></h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jpage.html" class="active">Find Jobs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="apply-form">
+     <h2 id="applyJobTitle">Apply for Job</h2>
+
+      <form id="applicationForm" action="#" method="post" enctype="multipart/form-data">
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+        <label>Phone Number</label>
+        <input type="tel" name="phone" required>
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Upload CV</label>
+        <input type="file" name="cv" accept=".pdf,.doc,.docx" required>
+
+        <button type="submit" class="apply-btn">Submit Application</button>
+       <a id="goBackLink" href="jdetails.html" class="back-btn">Go Back</a>
+
+      </form>
+    </section>
+  </main>
+<script>
+    const form = document.getElementById('applicationForm');
+    const urlParams = new URLSearchParams(window.location.search);
+    const jobTitle = urlParams.get('title');
+    const jobId = urlParams.get('id');
+    const titleElement = document.getElementById('applyJobTitle');
+    const goBackLink = document.getElementById('goBackLink');
+
+    if (jobTitle) {
+        titleElement.textContent = `Apply for ${decodeURIComponent(jobTitle)}`;
+    } else {
+        titleElement.textContent = "Apply for Job";
+    }
+    if (jobId) {
+        goBackLink.href = `jdetails.html?id=${jobId}`;
+    }
+    form.addEventListener('submit', function(e) {
+        e.preventDefault(); 
+        console.log(`Application for Job ID: ${jobId} submitted.`);
+
+        alert("Thank you! Your application has been successfully submitted to the company.");
+        
+        window.location.href = "jpage.html";
+    });
+</script>
+</body>
+</html>

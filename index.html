@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>
+    if (!localStorage.getItem("authenticated")) {
+      window.location.href = "authlogin.html";
+    }
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkHub</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="shortcut icon" href="image/logo.jpg" type="image/x-icon">
+</head>
+
+<body>
+  <main class="main">
+    <div class="navbar">
+      <div class="icon">
+        <h2 class="logo">WorkHub</h2>
+      </div>
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+
+      <div class="search">
+    <input id="indexSearchInput" class="srch" type="search" placeholder="Search your job, company, skills...">
+       </input>
+    <button id="indexSearchBtn" class="btn">Search</button>
+</div>
+
+<div class="menu">
+  <ul class="nav-links">
+    <li><a href="jpage.html">Find Jobs</a></li>
+    <li><a href="company.html">About Us</a></li>
+    <li><a href="chatbot.html">Career Advice</a></li>
+    <li><a href="authlogin.html">Login</a></li>
+    <li><a href="#" onclick="logout()">Logout</a></li> 
+  </ul>
+</div>
+    </div>
+
+    <div class="content">
+      <h1>Get Your Dream <br><span>Job</span> With Us</h1>
+      <p class="par">We help you to find your dream job. <br>We provide you the best job opportunities in your field. We also provide you the best job search engine.</p>
+    </div>
+  </main>
+
+ <footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-column about-col">
+            <h3 class="logo">WorkHub</h3>
+            <p>Your dedicated platform for finding the best remote and tech opportunities across Africa.</p>
+        </div>
+        <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jpage.html">Find Jobs</a></li>
+                <li><a href="company.html">About Us</a></li>
+                <li><a href="chatbot.html">Career Advice</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Terms & Privacy</a></li>
+                <li><a href="#">Employer Signup</a></li>
+            </ul>
+        </div>
+        <div class="footer-column social-col">
+            <h4>Connect</h4>
+            <div class="social-links">
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 WorkHub. All rights reserved.</p>
+    </div>
+</footer>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.querySelector('.menu ul');
+
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+     const searchInput = document.getElementById('indexSearchInput');
+    const searchBtn = document.getElementById('indexSearchBtn');
+
+    function performSearch() {
+        const query = searchInput.value.trim();
+        if (query) {
+            window.location.href = `jpage.html?search=${encodeURIComponent(query)}`;
+        } else {
+            window.location.href = `jpage.html`;
+        }
+    }
+    if (searchBtn && searchInput) {
+        searchBtn.addEventListener('click', performSearch);
+        
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+    }
+    function logout() {
+      localStorage.removeItem('authenticated');
+      window.location.href = "authlogin.html";
+    }
+  </script>
+</body>
+</html>
